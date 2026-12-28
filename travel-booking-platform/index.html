@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Elsewhere — Find your next trip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Elsewhere home"><span class="brand-mark">e</span> elsewhere<span class="brand-period">.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#explore">Explore</a>
+      <a class="nav-link" href="#stays">Stays</a>
+      <button class="nav-link" id="tripsLink">My trips <span class="trip-count" id="tripCount">0</span></button>
+    </nav>
+    <div class="header-actions"><button class="help-link" id="helpButton">Help</button><button class="avatar" aria-label="Account">S</button></div>
+  </header>
+
+  <main id="home">
+    <section class="hero" id="explore">
+      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> A little more out there</div><h1>Go somewhere<br><em>that stays with you.</em></h1><p>Thoughtful trips, all in one place. Find your flight, your stay, and the feeling of getting away.</p></div>
+      <div class="hero-note"><span class="note-icon">✳</span><span>Good trips start<br>with a little curiosity.</span></div>
+      <div class="hero-stamp">YOUR NEXT<br>CHAPTER<br><span>→</span></div>
+    </section>
+
+    <section class="search-wrap" aria-label="Search travel">
+      <div class="search-tabs" role="tablist"><button class="search-tab selected" data-mode="flights" role="tab" aria-selected="true"><span>✈</span> Flights</button><button class="search-tab" data-mode="stays" role="tab" aria-selected="false"><span>⌂</span> Stays</button></div>
+      <form class="search-form" id="searchForm">
+        <label class="field destination-field"><span class="field-icon">◎</span><span class="field-copy"><small id="fromLabel">FROM</small><input id="origin" value="New York (JFK)" aria-label="Origin"></span></label>
+        <button type="button" class="swap-button" id="swapButton" aria-label="Swap origin and destination">⇄</button>
+        <label class="field"><span class="field-icon">⌖</span><span class="field-copy"><small id="toLabel">TO</small><input id="destination" value="Lisbon, Portugal" aria-label="Destination" required></span></label>
+        <label class="field date-field"><span class="field-icon">▦</span><span class="field-copy"><small id="dateLabel">DEPART — RETURN</small><span class="date-inputs"><input type="date" id="departDate" aria-label="Departure date"><span>—</span><input type="date" id="returnDate" aria-label="Return date"></span></span></label>
+        <label class="field guests-field"><span class="field-icon">♙</span><span class="field-copy"><small id="guestsLabel">TRAVELERS</small><select id="travelers" aria-label="Travelers"><option value="1">1 traveler</option><option value="2">2 travelers</option><option value="3">3 travelers</option><option value="4">4 travelers</option></select></span></label>
+        <button class="search-button" type="submit"><span>Find a trip</span><span class="search-arrow">↗</span></button>
+      </form>
+      <div class="search-footer"><span><span class="live-dot"></span> Prices you see are prices you pay</span><button id="clearSearch">Clear dates</button></div>
+    </section>
+
+    <section class="results-section" id="resultsSection">
+      <div class="section-heading"><div><div class="eyebrow muted">A GOOD PLACE TO START</div><h2 id="resultsTitle">Somewhere on your mind</h2><p id="resultsSubtitle">A few ideas for wherever you’re headed.</p></div><button class="text-button" id="sortButton">Recommended <span>⌄</span></button></div>
+      <div class="results-layout"><div class="results-list" id="resultsList" aria-live="polite"></div><aside class="side-card"><div class="side-card-image"><div class="image-caption"><span>THE LONG WAY AROUND</span><b>Take the<br>scenic route.</b></div></div><div class="side-card-copy"><span class="tiny-label">A NOTE FROM US</span><p>The best trips leave room for the unexpected. Start with a plan. Leave space for a story.</p><a href="#resultsSection">Find your somewhere <span>↗</span></a></div></aside></div>
+    </section>
+
+    <section class="why-section"><div class="why-title"><div class="eyebrow muted">TRAVEL, A LITTLE SIMPLER</div><h2>More trip.<br>Less tab-hopping.</h2></div><div class="why-item"><span class="why-number">01</span><h3>The whole picture</h3><p>Flights and stays in one thoughtful search, so you can see how the trip comes together.</p></div><div class="why-item"><span class="why-number">02</span><h3>No pricing surprises</h3><p>See the total before you book, including the details that tend to hide in the fine print.</p></div><div class="why-item"><span class="why-number">03</span><h3>Your trip, together</h3><p>Every confirmation and itinerary detail, tucked into one easy-to-find place.</p></div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">e</span> elsewhere<span class="brand-period">.</span></a><span>Go well. Come back different.</span><span>Made for the in-between.</span></footer>
+
+  <dialog id="bookingDialog" class="booking-dialog"><button class="dialog-close" data-close aria-label="Close">×</button><div id="bookingContent"></div></dialog>
+  <dialog id="tripsDialog" class="trips-dialog"><button class="dialog-close" data-close aria-label="Close">×</button><div class="eyebrow muted">YOUR LITTLE GETAWAYS</div><h2>My trips</h2><div id="tripsContent"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
